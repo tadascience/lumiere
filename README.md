@@ -8,13 +8,31 @@ about why you like what you like.
 
 ```r
 library(lumiere)
+library(dplyr)
 
-# the latest 50 entries, from the public RSS feed
-diary <- read_letterboxd("some_member")
+# The latest 50 diary entries of a public profile, from its RSS feed.
+cunk <- read_letterboxd("cunkoncinema") |>
+  select(title, year, watched_date, rating, review) |>
+  filter(rating == 1)
 
-# the full history, from your own export (Settings, Data, Export)
-diary <- read_letterboxd_export("letterboxd-some_member.zip")
+# Print the one-star reviews.
+cat(
+  sprintf(
+    "%s (%d) %s\nwatched %s\n\n%s\n\n",
+    cunk$title, cunk$year, strrep("\u2605", cunk$rating),
+    format(cunk$watched_date, "%d %B %Y"),
+    vapply(cunk$review, \(x) paste(strwrap(x, 72), collapse = "\n"), "")
+  ),
+  sep = "---\n"
+)
+
+# For your full history, read your own export instead (Settings, Data, Export):
+# diary <- read_letterboxd_export("letterboxd-your_name.zip")
 ```
+
+This is a plain code block, so it never runs on CI: it makes a live request to
+Letterboxd, so run it by hand, on your own machine, and once. Reviews belong to
+their authors: quote briefly and link to the source, do not republish them.
 
 ## Status
 
