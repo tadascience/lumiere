@@ -15,8 +15,9 @@ diary <- read_letterboxd("some_member")
 ## Status
 
 Pre-release. Only acquisition from a Letterboxd RSS feed exists so far.
-Planned: TMDB enrichment, descriptive statistics, semantic analysis of
-reviews, a shareable "Cinema Wrapped", recommendations.
+Planned: import of Letterboxd exports, TMDB enrichment and descriptive
+statistics. Lumière stays small on purpose: it gives you tidy tibbles,
+and you combine them with your own AI tooling or other packages.
 
 ## Data and attribution
 

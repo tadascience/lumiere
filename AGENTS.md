@@ -20,10 +20,10 @@ LANGUAGE=en Rscript -e 'devtools::document(); devtools::test(); devtools::check(
   never depends on presentation.
 - Independent of any one source: Letterboxd specifics stay in the
   acquisition layer (`read_letterboxd()` and its parser).
-- LLM integration (ellmer) is optional and provider-agnostic: keep it in
-  `Suggests`, never required for the core features.
-- Recommendations must be explainable.
-- No Shiny in the initial MVP.
+- Keep lumiere tight (Romain, 2026-12-11): it gets cinema data into tidy
+  tibbles, enriches it and describes it. It does not integrate LLMs,
+  recommend films, render reports or ship an app. Users combine its
+  tibbles with their own AI tooling or other packages.
 
 ## Data and legal invariants
 
@@ -33,10 +33,9 @@ LANGUAGE=en Rscript -e 'devtools::document(); devtools::test(); devtools::check(
 - Acquisition makes one polite request per call, identifies itself, and
   never crawls many accounts.
 - TMDB: the user supplies their own API key, any cache lasts at most six
-  months, attribution is required where TMDB content is displayed, and
-  TMDB content is never sent to an LLM or used to train a model.
-- Review text, ratings and dates may be analysed by an LLM. Distinguish
-  observations about taste from psychological profiling.
+  months, and attribution is required where TMDB content is displayed.
+- Users may pass review text, ratings and dates to an LLM of their own.
+  TMDB content must never go to one.
 - The README and docs state that Lumière is not affiliated with
   Letterboxd or TMDB.
 
