@@ -2,6 +2,10 @@
 
 > Shed light on your cinematic universe.
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/tadascience/lumiere/actions/workflows/check.yaml/badge.svg)](https://github.com/tadascience/lumiere/actions/workflows/check.yaml)
+<!-- badges: end -->
+
 Lumière is an R package, in early development, for understanding and
 sharing your cinematic taste: your diary, your reviews, and what they say
 about why you like what you like.
