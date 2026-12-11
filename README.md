@@ -9,6 +9,7 @@ about why you like what you like.
 ```r
 library(lumiere)
 library(dplyr)
+library(cli)
 
 # The latest 50 diary entries of a public profile, from its RSS feed.
 cunk <- read_letterboxd("cunkoncinema") |>
@@ -16,15 +17,18 @@ cunk <- read_letterboxd("cunkoncinema") |>
   filter(rating == 1)
 
 # Print the one-star reviews.
-cat(
-  sprintf(
-    "%s (%d) %s\nwatched %s\n\n%s\n\n",
-    cunk$title, cunk$year, strrep("\u2605", cunk$rating),
-    format(cunk$watched_date, "%d %B %Y"),
-    vapply(cunk$review, \(x) paste(strwrap(x, 72), collapse = "\n"), "")
-  ),
-  sep = "---\n"
-)
+for (i in seq_len(nrow(cunk))) {
+  with(cunk[i, ], {
+    cat_line(rule(left = style_bold(title), right = col_cyan(year)))
+    cat_line(
+      col_yellow(strrep("\u2605", rating)), "  ",
+      col_grey("watched ", format(watched_date, "%d %B %Y"))
+    )
+    cat_line()
+    cat_line(strwrap(review, 72))
+    cat_line()
+  })
+}
 
 # For your full history, read your own export instead (Settings, Data, Export):
 # diary <- read_letterboxd_export("letterboxd-your_name.zip")
