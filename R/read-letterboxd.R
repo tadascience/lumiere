@@ -1,8 +1,10 @@
 #' Read a Letterboxd diary into a tidy tibble
 #'
 #' Fetches the public RSS feed that Letterboxd publishes for a member
-#' (`https://letterboxd.com/<user>/rss/`) and normalises it. The feed only
-#' covers recent entries.
+#' (`https://letterboxd.com/<user>/rss/`) and normalises it. The feed holds
+#' the latest 50 diary entries at most (observed, not documented by
+#' Letterboxd) and has no paging, so for a frequent logger it covers only a
+#' few weeks. For the full history, use the member's own export.
 #'
 #' This makes a single request per call. Use it on your own account, or for
 #' light demonstrations: do not use it to collect other people's reviews in

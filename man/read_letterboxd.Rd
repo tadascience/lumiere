@@ -17,8 +17,10 @@ none), \code{url}, \code{poster_url}, \code{published_at} (UTC).
 }
 \description{
 Fetches the public RSS feed that Letterboxd publishes for a member
-(\verb{https://letterboxd.com/<user>/rss/}) and normalises it. The feed only
-covers recent entries.
+(\verb{https://letterboxd.com/<user>/rss/}) and normalises it. The feed holds
+the latest 50 diary entries at most (observed, not documented by
+Letterboxd) and has no paging, so for a frequent logger it covers only a
+few weeks. For the full history, use the member's own export.
 }
 \details{
 This makes a single request per call. Use it on your own account, or for
