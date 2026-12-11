@@ -9,7 +9,12 @@
 Import, explore and share personal cinema data. Reads Letterboxd diary feeds into tidy tibbles, and is designed to grow into descriptive statistics, semantic analysis of reviews, and a shareable cinema retrospective.
 }
 \author{
-\strong{Maintainer}: Romain François
+\strong{Maintainer}: Romain François \email{romain@tada.science}
+
+Other contributors:
+\itemize{
+  \item tada.science [copyright holder]
+}
 
 }
 \keyword{internal}
