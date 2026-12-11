@@ -10,15 +10,51 @@ Lumière is an R package, in early development, for understanding and
 sharing your cinematic taste: your diary, your reviews, and what they say
 about why you like what you like.
 
+## Installation
+
+Lumière is not on CRAN yet. Install the development version from GitHub with
+[pak](https://pak.r-lib.org/):
+
+```r
+# install.packages("pak")
+pak::pak("tadascience/lumiere")
+```
+
+The example below also uses dplyr and cli: `pak::pak(c("dplyr", "cli"))`.
+
+## Example
+
 ```r
 library(lumiere)
+library(dplyr)
+library(cli)
 
-# the latest 50 entries, from the public RSS feed
-diary <- read_letterboxd("some_member")
+# The latest 50 diary entries of a public profile, from its RSS feed.
+cunk <- read_letterboxd("cunkoncinema") |>
+  select(title, year, watched_date, rating, review) |>
+  filter(rating == 1)
 
-# the full history, from your own export (Settings, Data, Export)
-diary <- read_letterboxd_export("letterboxd-some_member.zip")
+# Print the one-star reviews.
+for (i in seq_len(nrow(cunk))) {
+  with(cunk[i, ], {
+    cat_line(rule(left = style_bold(title), right = col_cyan(year)))
+    cat_line(
+      col_yellow(strrep("\u2605", rating)), "  ",
+      col_grey("watched ", format(watched_date, "%d %B %Y"))
+    )
+    cat_line()
+    cat_line(strwrap(review, 72))
+    cat_line()
+  })
+}
+
+# For your full history, read your own export instead (Settings, Data, Export):
+# diary <- read_letterboxd_export("letterboxd-your_name.zip")
 ```
+
+This is a plain code block, so it never runs on CI: it makes a live request to
+Letterboxd, so run it by hand, on your own machine, and once. Reviews belong to
+their authors: quote briefly and link to the source, do not republish them.
 
 ## Status
 
