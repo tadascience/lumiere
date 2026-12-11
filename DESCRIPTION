@@ -2,7 +2,8 @@ Package: lumiere
 Title: Shed Light on Your Cinematic Universe
 Version: 0.0.0.9000
 Authors@R: 
-    c(person("Romain", "François", role = c("aut", "cre")),
+    c(person("Romain", "François", role = c("aut", "cre"),
+             email = "romain@tada.science"),
       person("tada.science", role = "cph"))
 Description: Import, explore and share personal cinema data. Reads
     Letterboxd diary feeds into tidy tibbles, and is designed to grow
