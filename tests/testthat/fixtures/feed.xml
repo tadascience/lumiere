@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:letterboxd="https://letterboxd.com" xmlns:tmdb="https://themoviedb.org" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Letterboxd - Example Member</title>
+    <item>
+      <title>The Invented Lighthouse, 2001 - ★★★½</title>
+      <link>https://example.test/film/the-invented-lighthouse/</link>
+      <guid isPermaLink="false">letterboxd-review-1</guid>
+      <pubDate>Wed, 9 Dec 2026 02:01:34 +1300</pubDate>
+      <letterboxd:watchedDate>2026-12-08</letterboxd:watchedDate>
+      <letterboxd:rewatch>No</letterboxd:rewatch>
+      <letterboxd:filmTitle>The Invented Lighthouse</letterboxd:filmTitle>
+      <letterboxd:filmYear>2001</letterboxd:filmYear>
+      <letterboxd:memberRating>3.5</letterboxd:memberRating>
+      <letterboxd:memberLike>Yes</letterboxd:memberLike>
+      <tmdb:movieId>101</tmdb:movieId>
+      <description><![CDATA[ <p><img src="https://example.test/poster-1.jpg"/></p> <p>A made-up review.</p> <p>With a second paragraph.</p> ]]></description>
+      <dc:creator>Example Member</dc:creator>
+    </item>
+    <item>
+      <title>Fictional Harbour, 1999</title>
+      <link>https://example.test/film/fictional-harbour/</link>
+      <guid isPermaLink="false">letterboxd-watch-2</guid>
+      <pubDate>Tue, 8 Dec 2026 10:00:00 +1300</pubDate>
+      <letterboxd:watchedDate>2026-12-07</letterboxd:watchedDate>
+      <letterboxd:rewatch>Yes</letterboxd:rewatch>
+      <letterboxd:filmTitle>Fictional Harbour</letterboxd:filmTitle>
+      <letterboxd:filmYear>1999</letterboxd:filmYear>
+      <letterboxd:memberLike>No</letterboxd:memberLike>
+      <tmdb:movieId>102</tmdb:movieId>
+      <description><![CDATA[ <p><img src="https://example.test/poster-2.jpg"/></p> <p>Watched on Monday December 7, 2026.</p> ]]></description>
+    </item>
+    <item>
+      <title>A list, not a film</title>
+      <link>https://example.test/list/</link>
+      <guid isPermaLink="false">letterboxd-list-3</guid>
+      <pubDate>Mon, 7 Dec 2026 10:00:00 +1300</pubDate>
+      <description><![CDATA[ <p>A list.</p> ]]></description>
+    </item>
+  </channel>
+</rss>

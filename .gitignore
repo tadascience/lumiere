@@ -1,0 +1,7 @@
+.Rproj.user
+*.Rproj
+.Rhistory
+.RData
+.claude/settings.local.json
+# Third-party content never goes in the repository (see AGENTS.md).
+data-raw/private/
