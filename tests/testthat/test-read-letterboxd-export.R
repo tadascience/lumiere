@@ -27,6 +27,19 @@ test_that("reviews are matched on the Letterboxd URI and keep their text", {
   )
 })
 
+test_that("films sharing a title and year share a like", {
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, "likes"))
+  writeLines(c("Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date",
+               "2026-03-02,Same Name,2001,https://boxd.example/d1,,,,2026-03-01",
+               "2026-03-03,Same Name,2001,https://boxd.example/d2,,,,2026-03-02"),
+             file.path(dir, "diary.csv"))
+  writeLines(c("Date,Name,Year,Letterboxd URI", "2026-03-02,Same Name,2001,https://boxd.example/f1"),
+             file.path(dir, "likes", "films.csv"))
+  # Known limitation, documented: the match is on title and year only.
+  expect_equal(read_letterboxd_export(dir)$liked, c(TRUE, TRUE))
+})
+
 test_that("the film lists are read", {
   w <- read_letterboxd_export(export_dir(), "watchlist")
   expect_named(w, c("title", "year", "date", "url"))
@@ -35,18 +48,19 @@ test_that("the film lists are read", {
   expect_equal(read_letterboxd_export(export_dir(), "liked")$year, 2001L)
 })
 
-test_that("a ZIP works, and profile.csv is not extracted", {
+test_that("a ZIP gives the same diary, and extracts only the files it needs", {
   skip_if(Sys.which("zip") == "")
   zip <- withr::local_tempfile(fileext = ".zip")
   withr::with_dir(export_dir(), utils::zip(zip, list.files(".", recursive = TRUE), flags = "-q"))
   expect_equal(read_letterboxd_export(zip), read_letterboxd_export(export_dir()))
+
   extracted <- NULL
-  local_mocked_bindings(read_export_csv = function(root, file) {
+  local_mocked_bindings(export_diary = function(root) {
     extracted <<- sort(list.files(root, recursive = TRUE))
-    stop("stop")
+    tibble::tibble()
   })
-  try(read_letterboxd_export(zip), silent = TRUE)
-  expect_false("profile.csv" %in% extracted)
+  read_letterboxd_export(zip)
+  expect_equal(extracted, c("diary.csv", "likes/films.csv", "reviews.csv"))
 })
 
 test_that("a ZIP extracts only what the request needs", {
