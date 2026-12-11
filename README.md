@@ -23,8 +23,11 @@ and you combine them with your own AI tooling or other packages.
 
 ## Data and attribution
 
-Lumière is not affiliated with, endorsed by or approved by Letterboxd or
-TMDB. Reviews belong to their authors. The package ships no third-party
+Lumière uses the two machine-readable routes Letterboxd points members to:
+the profile RSS feed and the member's own export. It does not use
+Letterboxd's API, which is by request only and not granted for data
+analysis, LLM or personal projects. Lumière is not affiliated with,
+endorsed by or approved by Letterboxd or TMDB. Reviews belong to their authors. The package ships no third-party
 data: use it on your own account. TMDB features, when added, need your own
 TMDB API key and are subject to TMDB's terms.
 

@@ -30,6 +30,13 @@ LANGUAGE=en Rscript -e 'devtools::document(); devtools::test(); devtools::check(
 - Never commit or ship third-party content as data: no Letterboxd
   reviews of other people, no TMDB data. Tests use fabricated fixtures.
   Local, real data goes under `data-raw/private/`, which is ignored.
+- The Letterboxd API is not an option: access is by request only and
+  Letterboxd states it is not granting it for data analysis,
+  visualisation, recommendation, LLM or GPT-related, or private or
+  personal projects (letterboxd.com/api-beta/, read 2026-12-11). The
+  routes Letterboxd itself points to are the member's own export and the
+  profile RSS feed, and TMDB for film metadata. Do not build on the API
+  or scrape the site.
 - Acquisition makes one polite request per call, identifies itself, and
   never crawls many accounts.
 - TMDB: the user supplies their own API key, any cache lasts at most six
