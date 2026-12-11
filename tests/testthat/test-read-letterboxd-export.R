@@ -49,6 +49,34 @@ test_that("a ZIP works, and profile.csv is not extracted", {
   expect_false("profile.csv" %in% extracted)
 })
 
+test_that("a ZIP extracts only what the request needs", {
+  skip_if(Sys.which("zip") == "")
+  zip <- withr::local_tempfile(fileext = ".zip")
+  withr::with_dir(export_dir(), utils::zip(zip, list.files(".", recursive = TRUE), flags = "-q"))
+  extracted <- NULL
+  local_mocked_bindings(export_films = function(root, file) {
+    extracted <<- sort(list.files(root, recursive = TRUE))
+    tibble::tibble()
+  })
+  read_letterboxd_export(zip, "watchlist")
+  expect_equal(extracted, "watchlist.csv")
+})
+
+test_that("a ZIP without the required table extracts nothing and says so", {
+  skip_if(Sys.which("zip") == "")
+  dir <- withr::local_tempdir()
+  writeLines("Date Joined,Email Address\n2026-01-01,not-read@example.test", file.path(dir, "profile.csv"))
+  zip <- withr::local_tempfile(fileext = ".zip")
+  withr::with_dir(dir, utils::zip(zip, "profile.csv", flags = "-q"))
+  expect_error(read_letterboxd_export(zip), "diary.csv.*not in the ZIP")
+})
+
+test_that("a CSV with missing columns names them", {
+  dir <- withr::local_tempdir()
+  writeLines("Date,Name,Year\n2026-01-01,A,2000", file.path(dir, "watchlist.csv"))
+  expect_error(read_letterboxd_export(dir, "watchlist"), "watchlist.csv.*Letterboxd URI")
+})
+
 test_that("bad input gives clear errors", {
   expect_error(read_letterboxd_export(1), "path")
   expect_error(read_letterboxd_export(tempfile()), "No such file")

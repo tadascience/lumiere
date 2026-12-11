@@ -38,5 +38,9 @@ The export has no TMDB id, so \code{tmdb_id} is \code{NA}. Films are identified 
 their \verb{Letterboxd URI}. Only the files needed are read: \code{profile.csv}, with
 personal details, is never opened.
 
+\code{entry_id} is the entry's \verb{Letterboxd URI} here, but the RSS feed's \code{guid}
+in \code{\link[=read_letterboxd]{read_letterboxd()}}: the two are not equal for the same log, so do not
+deduplicate rows across the two readers on \code{entry_id}.
+
 Lumière is not affiliated with, endorsed by or approved by Letterboxd.
 }

@@ -10,6 +10,10 @@
 #' their `Letterboxd URI`. Only the files needed are read: `profile.csv`, with
 #' personal details, is never opened.
 #'
+#' `entry_id` is the entry's `Letterboxd URI` here, but the RSS feed's `guid`
+#' in [read_letterboxd()]: the two are not equal for the same log, so do not
+#' deduplicate rows across the two readers on `entry_id`.
+#'
 #' Lumière is not affiliated with, endorsed by or approved by Letterboxd.
 #'
 #' @param path The ZIP file as downloaded, or the directory it was extracted
@@ -38,9 +42,13 @@ read_letterboxd_export <- function(path, what = c("diary", "watched", "watchlist
     root <- tempfile("lumiere-export-")
     on.exit(unlink(root, recursive = TRUE), add = TRUE)
     dir.create(root)
-    wanted <- c("diary.csv", "reviews.csv", "watched.csv", "watchlist.csv", "likes/films.csv")
+    needed <- export_files(what)
     listed <- utils::unzip(path, list = TRUE)$Name
-    utils::unzip(path, files = intersect(wanted, listed), exdir = root)
+    if (!needed$required %in% listed) {
+      rlang::abort(paste0("`", needed$required, "` is not in the ZIP. Is this a Letterboxd export?"))
+    }
+    # Never call unzip() with an empty `files`: it would extract everything.
+    utils::unzip(path, files = intersect(c(needed$required, needed$optional), listed), exdir = root)
   } else {
     rlang::abort(paste0("No such file or directory: ", path))
   }
@@ -53,15 +61,41 @@ read_letterboxd_export <- function(path, what = c("diary", "watched", "watchlist
   )
 }
 
+# The files a `what` needs: one required, the others only enrich the diary.
+export_files <- function(what) {
+  switch(what,
+    diary = list(required = "diary.csv", optional = c("reviews.csv", file.path("likes", "films.csv"))),
+    watched = list(required = "watched.csv", optional = character()),
+    watchlist = list(required = "watchlist.csv", optional = character()),
+    liked = list(required = file.path("likes", "films.csv"), optional = character())
+  )
+}
+
+export_columns <- list(
+  "diary.csv" = c("Date", "Name", "Year", "Letterboxd URI", "Rating", "Rewatch", "Watched Date"),
+  "reviews.csv" = c("Letterboxd URI", "Review"),
+  "watched.csv" = c("Date", "Name", "Year", "Letterboxd URI"),
+  "watchlist.csv" = c("Date", "Name", "Year", "Letterboxd URI"),
+  "likes/films.csv" = c("Name", "Year")
+)
+
 read_export_csv <- function(root, file) {
   path <- file.path(root, file)
   if (!file.exists(path)) {
     rlang::abort(paste0("`", file, "` is not in the export. Is this a Letterboxd export?"))
   }
-  utils::read.csv(
+  x <- utils::read.csv(
     path, colClasses = "character", na.strings = "", check.names = FALSE,
     fileEncoding = "UTF-8", encoding = "UTF-8", stringsAsFactors = FALSE
   )
+  key <- gsub("\\\\", "/", file)
+  missing <- setdiff(export_columns[[key]], names(x))
+  if (length(missing)) {
+    rlang::abort(paste0(
+      "`", file, "` lacks the column(s) ", paste0("`", missing, "`", collapse = ", "), "."
+    ))
+  }
+  x
 }
 
 export_films <- function(root, file) {
