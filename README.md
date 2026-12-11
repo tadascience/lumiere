@@ -10,6 +10,20 @@ Lumière is an R package, in early development, for understanding and
 sharing your cinematic taste: your diary, your reviews, and what they say
 about why you like what you like.
 
+## Installation
+
+Lumière is not on CRAN yet. Install the development version from GitHub with
+[pak](https://pak.r-lib.org/):
+
+```r
+# install.packages("pak")
+pak::pak("tadascience/lumiere")
+```
+
+The example below also uses dplyr and cli: `pak::pak(c("dplyr", "cli"))`.
+
+## Example
+
 ```r
 library(lumiere)
 library(dplyr)
